@@ -29,11 +29,12 @@
 #++
 
 module Cron
-  class ClearOldGiteaPullRequestsJob < CronJob
-    self.cron_expression = "25 1 * * *"
+  class ClearOldGiteaPullRequestsJob < ApplicationJob
+    priority_number :low
 
     def perform
-      GiteaPullRequest.without_work_package.destroy_all
+      GiteaPullRequest.without_work_package
+                      .find_each(&:destroy!)
     end
   end
 end
