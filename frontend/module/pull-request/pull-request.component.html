@@ -1,0 +1,50 @@
+<div
+  class="op-pull-request--title"
+  [textContent]="pullRequest.title"
+></div>
+
+<span class="op-pull-request--state" [ngClass]="'op-pull-request--state_' + state">
+  {{ state }} |
+  <a
+    [ngClass]="'op-pull-request--link_' + state"
+    [href]="pullRequest.htmlUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+    [textContent]="pullRequest.repository + '#' + pullRequest.number"
+  ></a>
+</span>
+
+@if (pullRequest.labels && pullRequest.labels.length > 0) {
+  <button (click)="toggleLabels(pullRequest.number)" class="op-pull-request--label_icon" title="Show/Hide labels">
+    Labels
+  </button>
+}
+
+<div class="op-pull-request--info_created">
+  {{ text.label_created_by }}
+  <span class="op-pull-request--user">
+    @if (pullRequest.giteaUser) {
+      <span
+        class="op-pull-request--username"
+        [textContent]="pullRequest.giteaUser.login"
+      ></span>
+    }
+  </span>
+  <span class="op-pull-request--date">
+    {{ text.label_last_updated_on }}
+    <op-date-time [dateTimeValue]="pullRequest.gitea_updated_at" />
+  </span>.
+</div>
+
+<div
+  class="op-pull-request--labels"
+  [ngClass]="'op-pull-request--labels-' + pullRequest.number"
+  style="display: none;">
+  @for (label of pullRequest.labels; track label) {
+    <span>
+      <span class="op-pull-request--label" [ngStyle]="{'background-color': label.color}">
+        {{ label.name }}
+      </span>
+    </span>
+  }
+</div>

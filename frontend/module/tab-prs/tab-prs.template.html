@@ -1,0 +1,10 @@
+@if (pullRequests.length === 0) {
+  <p
+    class="op-tab-content--text-box"
+    [innerHTML]="getEmptyText()"
+  ></p>
+}
+
+@for (pullRequest of pullRequests; track pullRequest.id || pullRequest.htmlUrl) {
+  <gitea-pull-request [pullRequest]="pullRequest" />
+}
