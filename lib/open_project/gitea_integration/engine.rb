@@ -58,7 +58,7 @@ module OpenProject::GiteaIntegration
                   parent: :admin_integrations,
                   if: ->(_) { User.current.admin? },
                   caption: "Gitea",
-                  icon: :"op-logo-gitea"
+                  icon: "git-pull-request"
       end
 
       project_module(:gitea, dependencies: :work_package_tracking) do
