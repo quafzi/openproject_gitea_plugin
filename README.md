@@ -69,8 +69,8 @@ so all local changes go into `docker-compose.override.yml` and a separate
 #### 1. Clone the plugin
 
 ```shell
-git clone https://github.com/your-org/openproject-gitea-integration.git \
-  openproject-gitea_integration
+git clone https://github.com/quafzi/openproject-gitea-plugin.git \
+  openproject-gitea-plugin
 ```
 
 Place it anywhere convenient — this guide assumes it sits next to your
@@ -84,7 +84,7 @@ FROM openproject/openproject:15
 USER root
 
 # Copy the plugin source into the image
-COPY --chown=app:app openproject-gitea_integration \
+COPY --chown=app:app openproject-gitea-plugin \
      /app/modules/gitea_integration
 
 # Register the gem and recompile assets
