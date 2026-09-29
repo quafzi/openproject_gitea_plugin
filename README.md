@@ -79,7 +79,7 @@ Place it anywhere convenient — this guide assumes it sits next to your
 #### 2. Create `Dockerfile.gitea`
 
 ```dockerfile
-FROM openproject/openproject:15
+FROM openproject/openproject:17
 
 USER root
 
